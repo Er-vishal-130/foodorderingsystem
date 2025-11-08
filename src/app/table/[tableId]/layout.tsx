@@ -1,5 +1,4 @@
 import { Header } from "@/components/app/Header";
-import { CartProvider } from "@/lib/cart";
 
 export default function TableLayout({
   children,
@@ -9,11 +8,9 @@ export default function TableLayout({
   params: { tableId: string };
 }) {
   return (
-    <CartProvider>
-      <div className="min-h-screen flex flex-col">
-        <Header tableId={params.tableId} />
-        <main className="flex-1">{children}</main>
-      </div>
-    </CartProvider>
+    <div className="min-h-screen flex flex-col">
+      <Header tableId={params.tableId} />
+      <main className="flex-1">{children}</main>
+    </div>
   );
 }
