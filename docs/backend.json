@@ -1,0 +1,126 @@
+{
+  "entities": {
+    "Customer": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Customer",
+      "type": "object",
+      "description": "Represents a customer who uses the Scan N Order system.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the customer."
+        },
+        "firstName": {
+          "type": "string",
+          "description": "The first name of the customer."
+        },
+        "lastName": {
+          "type": "string",
+          "description": "The last name of the customer."
+        },
+        "email": {
+          "type": "string",
+          "description": "The email address of the customer.",
+          "format": "email"
+        },
+        "phoneNumber": {
+          "type": "string",
+          "description": "The phone number of the customer."
+        },
+        "registrationDate": {
+          "type": "string",
+          "description": "The date and time the customer registered.",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "firstName",
+        "lastName",
+        "email",
+        "registrationDate"
+      ]
+    },
+    "Restaurant": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Restaurant",
+      "type": "object",
+      "description": "Represents a restaurant using the Scan N Order system.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the restaurant."
+        },
+        "name": {
+          "type": "string",
+          "description": "The name of the restaurant."
+        },
+        "address": {
+          "type": "string",
+          "description": "The address of the restaurant."
+        },
+        "phoneNumber": {
+          "type": "string",
+          "description": "The phone number of the restaurant."
+        },
+        "websiteUrl": {
+          "type": "string",
+          "description": "The website URL of the restaurant.",
+          "format": "uri"
+        },
+        "description": {
+          "type": "string",
+          "description": "A description of the restaurant."
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "address"
+      ]
+    }
+  },
+  "auth": {
+    "providers": [
+      "password",
+      "anonymous"
+    ]
+  },
+  "firestore": {
+    "structure": [
+      {
+        "path": "/customers/{customerId}",
+        "definition": {
+          "entityName": "Customer",
+          "schema": {
+            "$ref": "#/backend/entities/Customer"
+          },
+          "description": "Stores customer data.  Path-based ownership ensures only the authenticated customer can access their data.",
+          "params": [
+            {
+              "name": "customerId",
+              "description": "The unique identifier for the customer."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/restaurants/{restaurantId}",
+        "definition": {
+          "entityName": "Restaurant",
+          "schema": {
+            "$ref": "#/backend/entities/Restaurant"
+          },
+          "description": "Stores restaurant data. Publicly accessible.",
+          "params": [
+            {
+              "name": "restaurantId",
+              "description": "The unique identifier for the restaurant."
+            }
+          ]
+        }
+      }
+    ],
+    "reasoning": "This Firestore structure is designed to support the Scan N Order application, focusing on secure and efficient data access. It prioritizes Authorization Independence to ensure robust security rules and atomic operations. The design segregates data based on access needs and uses consistent patterns for authorization.\n\n**Authorization Independence and QAPs:**\n\n*   **Customers:** Customer data is stored under `/customers/{customerId}`. Access is controlled by path-based ownership. This ensures that only the authenticated customer can access their own data. List operations are inherently secure as each customer only has access to their own node.\n*   **Restaurants:** Restaurant data is stored in a top-level `/restaurants/{restaurantId}` collection. Any user can view restaurant details which supports the 'list' operation. This enables easy listing of all restaurants without complex security rules.\n\nThe structure enables Authorization Independence by avoiding `get()` calls in rules and enables atomic creation of parent/child documents. It supports the required QAPs through structural segregation and path-based ownership."
+  }
+}
