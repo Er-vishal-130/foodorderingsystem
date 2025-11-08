@@ -14,7 +14,7 @@ import { Button } from "../ui/button";
 import { Separator } from "../ui/separator";
 import { formatCurrency } from "@/lib/utils";
 import Image from "next/image";
-import { MinusCircle, PlusCircle, Trash2, X } from "lucide-react";
+import { MinusCircle, PlusCircle, ShoppingCart, Trash2, X } from "lucide-react";
 import { useRouter, useParams } from "next/navigation";
 import { ScrollArea } from "../ui/scroll-area";
 
