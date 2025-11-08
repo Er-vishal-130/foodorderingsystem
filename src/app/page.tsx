@@ -1,9 +1,23 @@
+"use client";
+
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
 import { UtensilsCrossed } from "lucide-react";
-import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { useState } from "react";
 
 export default function Home() {
+  const [tableNumber, setTableNumber] = useState("");
+  const router = useRouter();
+
+  const handleGoToTable = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (tableNumber.trim()) {
+      router.push(`/table/${tableNumber}/menu`);
+    }
+  };
+
   return (
     <main className="flex min-h-screen flex-col items-center justify-center bg-background p-8">
       <div className="absolute inset-0 bg-repeat bg-center opacity-5" style={{backgroundImage: "url('/spices.svg')"}}></div>
@@ -19,13 +33,22 @@ export default function Home() {
         </CardHeader>
         <CardContent className="text-center p-6 pt-2">
           <p className="mb-8 font-body">
-            Scan the QR code on your table to view the menu and place your order instantly.
+            Please enter your table number to view the menu and place your order.
           </p>
-          <Button asChild size="lg" className="w-full text-lg font-bold">
-            <Link href="/table/1/menu">
-              Simulate QR Scan (Table 1)
-            </Link>
-          </Button>
+          <form onSubmit={handleGoToTable} className="flex flex-col gap-4">
+            <Input
+              type="number"
+              placeholder="Enter your table number"
+              className="text-center text-lg h-12"
+              value={tableNumber}
+              onChange={(e) => setTableNumber(e.target.value)}
+              min="1"
+              required
+            />
+            <Button type="submit" size="lg" className="w-full text-lg font-bold">
+              View Menu
+            </Button>
+          </form>
         </CardContent>
       </Card>
       <footer className="absolute bottom-4 text-center text-sm text-muted-foreground z-10">
