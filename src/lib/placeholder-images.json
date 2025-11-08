@@ -1,3 +1,100 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "starter-1",
+      "description": "Bruschetta with fresh tomatoes, basil, and a drizzle of balsamic glaze.",
+      "imageUrl": "https://images.unsplash.com/photo-1572695157360-1153aaad020b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxicnVzY2hldHRhJTIwdG9tYXRvfGVufDB8fHx8MTc2MjUwNzg5NHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "bruschetta tomato"
+    },
+    {
+      "id": "starter-2",
+      "description": "Crispy golden-fried calamari rings served with a zesty marinara sauce.",
+      "imageUrl": "https://images.unsplash.com/photo-1682264895449-f75b342cbab6?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxmcmllZCUyMGNhbGFtYXJpfGVufDB8fHx8MTc2MjU5MDE3N3ww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "fried calamari"
+    },
+    {
+      "id": "starter-3",
+      "description": "Creamy spinach and artichoke dip served with warm tortilla chips.",
+      "imageUrl": "https://images.unsplash.com/photo-1628243957042-a6d564370f92?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxzcGluYWNoJTIwZGlwfGVufDB8fHx8MTc2MjYxMjQ3MHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "spinach dip"
+    },
+    {
+      "id": "main-1",
+      "description": "Classic Margherita pizza with fresh mozzarella, San Marzano tomatoes, and basil.",
+      "imageUrl": "https://images.unsplash.com/photo-1595854341625-f33ee10dbf94?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxtYXJnaGVyaXRhJTIwcGl6emF8ZW58MHx8fHwxNzYyNTIzODg2fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "margherita pizza"
+    },
+    {
+      "id": "main-2",
+      "description": "Creamy chicken alfredo pasta with grilled chicken breast and parmesan cheese.",
+      "imageUrl": "https://images.unsplash.com/photo-1748012199657-3f34292cdf70?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxjaGlja2VuJTIwYWxmcmVkb3xlbnwwfHx8fDE3NjI2MTI0NzB8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "chicken alfredo"
+    },
+    {
+      "id": "main-3",
+      "description": "Perfectly grilled salmon fillet served with asparagus and a lemon-dill sauce.",
+      "imageUrl": "https://images.unsplash.com/photo-1611599537845-1c7aca0091c0?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxncmlsbGVkJTIwc2FsbW9ufGVufDB8fHx8MTc2MjUzNDEyNXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "grilled salmon"
+    },
+    {
+      "id": "main-4",
+      "description": "Hearty veggie burger on a brioche bun with lettuce, tomato, and our special sauce.",
+      "imageUrl": "https://images.unsplash.com/photo-1520072959219-c595dc870360?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHx2ZWdnaWUlMjBidXJnZXJ8ZW58MHx8fHwxNzYyNjAxNTA2fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "veggie burger"
+    },
+    {
+      "id": "dessert-1",
+      "description": "Classic Italian tiramisu with layers of coffee-soaked ladyfingers and mascarpone cream.",
+      "imageUrl": "https://images.unsplash.com/photo-1761275710704-ec6a97c0141f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHx0aXJhbWlzdSUyMHNsaWNlfGVufDB8fHx8MTc2MjUwNzU1N3ww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "tiramisu slice"
+    },
+    {
+      "id": "dessert-2",
+      "description": "Rich and creamy New York cheesecake with a graham cracker crust and berry coulis.",
+      "imageUrl": "https://images.unsplash.com/photo-1716579866950-54abe7d4286f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxjaGVlc2VjYWtlJTIwc2xpY2V8ZW58MHx8fHwxNzYyNTMyNDU1fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "cheesecake slice"
+    },
+    {
+      "id": "dessert-3",
+      "description": "Warm chocolate lava cake with a molten center, served with vanilla ice cream.",
+      "imageUrl": "https://images.unsplash.com/photo-1641424795072-a108a63c4b1c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8bGF2YSUyMGNha2V8ZW58MHx8fHwxNzYyNTI3ODI1fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "lava cake"
+    },
+    {
+      "id": "drink-1",
+      "description": "Freshly brewed iced tea, served with a lemon wedge.",
+      "imageUrl": "https://images.unsplash.com/photo-1499638673689-79a0b5115d87?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxpY2VkJTIwdGVhfGVufDB8fHx8MTc2MjYwMzI0N3ww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "iced tea"
+    },
+    {
+      "id": "drink-2",
+      "description": "Homemade lemonade, perfectly sweet and tart.",
+      "imageUrl": "https://images.unsplash.com/photo-1585777786465-6718cdebf904?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxsZW1vbmFkZSUyMGdsYXNzfGVufDB8fHx8MTc2MjUzMjM3MHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "lemonade glass"
+    },
+    {
+      "id": "drink-3",
+      "description": "Rich and aromatic espresso shot, made from premium roasted beans.",
+      "imageUrl": "https://images.unsplash.com/photo-1645119743894-ad8b7c3fc252?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxlc3ByZXNzbyUyMHNob3R8ZW58MHx8fHwxNzYyNTIyMDQxfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "espresso shot"
+    },
+    {
+      "id": "ai-recommendation",
+      "description": "A chef presenting a beautifully plated dish.",
+      "imageUrl": "https://images.unsplash.com/photo-1746494557939-2d305c1c834a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxjaGVmJTIwZGlzaHxlbnwwfHx8fDE3NjI1NjQ0OTF8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "chef dish"
+    },
+    {
+      "id": "payment-hero",
+      "description": "A person using a phone to make a contactless payment.",
+      "imageUrl": "https://images.unsplash.com/photo-1556740714-a8395b3bf30f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxjb250YWN0bGVzcyUyMHBheW1lbnR8ZW58MHx8fHwxNzYyNjEyNDcwfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "contactless payment"
+    },
+    {
+      "id": "confirmation-hero",
+      "description": "A green checkmark icon symbolizing success.",
+      "imageUrl": "https://images.unsplash.com/photo-1740313498441-68da0e01df37?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxzdWNjZXNzJTIwY2hlY2ttYXJrfGVufDB8fHx8MTc2MjU2ODUzN3ww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "success checkmark"
+    }
+  ]
 }
