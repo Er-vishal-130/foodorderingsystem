@@ -44,15 +44,15 @@ export default function MenuManagementPage() {
   const handleSaveItem = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     const formData = new FormData(event.currentTarget);
+    const defaultImage = PlaceHolderImages.find(p => p.id === 'main-1') || PlaceHolderImages[0];
     const newItem: MenuItem = {
       id: editingItem?.id || `new-${Date.now()}`,
       name: formData.get('name') as string,
       description: formData.get('description') as string,
       price: parseFloat(formData.get('price') as string),
       category: formData.get('category') as string,
-      // For demo, using a random placeholder image
-      image: PlaceHolderImages[Math.floor(Math.random() * PlaceHolderImages.length)],
-      imageId: editingItem?.imageId || 'new',
+      image: editingItem?.image || defaultImage,
+      imageId: editingItem?.imageId || defaultImage.id,
     };
 
     if (editingItem) {
