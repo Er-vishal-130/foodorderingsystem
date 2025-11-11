@@ -10,14 +10,10 @@ export default function DashboardLayout({
 }) {
   return (
     <SidebarProvider>
-      <div className="relative min-h-screen">
         <DashboardNav />
-        <main className="ml-0 transition-all duration-300 ease-in-out md:ml-[3rem] group-data-[state=expanded]:md:ml-[16rem]">
-          <div className="p-4 sm:p-6 lg:p-8">
+        <main className="ml-0 transition-all duration-300 ease-in-out md:ml-12 group-data-[state=expanded]:md:ml-64">
             {children}
-          </div>
         </main>
-      </div>
     </SidebarProvider>
   );
 }
