@@ -1,17 +1,25 @@
 "use client";
 
-import { Bar, BarChart, ResponsiveContainer, XAxis, YAxis, Tooltip } from "recharts";
+import { Bar, BarChart, ResponsiveContainer, XAxis, YAxis } from "recharts";
 import { analyticsData } from '@/lib/data';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { ChartTooltipContent } from '@/components/ui/chart';
+import { ChartContainer, ChartTooltip, ChartTooltipContent } from '@/components/ui/chart';
 import { formatCurrency } from '@/lib/utils';
 import { Badge } from "@/components/ui/badge";
 import { useEffect, useState } from "react";
+import type { ChartConfig } from "@/components/ui/chart";
 
 type SalesData = {
   name: string;
   total: number;
 };
+
+const chartConfig = {
+  total: {
+    label: "Sales",
+    color: "hsl(var(--primary))",
+  },
+} satisfies ChartConfig;
 
 export default function AnalyticsPage() {
   const [salesData, setSalesData] = useState<SalesData[]>([]);
@@ -39,14 +47,17 @@ export default function AnalyticsPage() {
             <CardDescription>Total revenue for the last 7 days.</CardDescription>
           </CardHeader>
           <CardContent className="pl-2">
-            <ResponsiveContainer width="100%" height={350}>
-              <BarChart data={salesData}>
-                <XAxis dataKey="name" stroke="#888888" fontSize={12} tickLine={false} axisLine={false} />
-                <YAxis stroke="#888888" fontSize={12} tickLine={false} axisLine={false} tickFormatter={(value) => `$${value / 1000}k`} />
-                <Tooltip content={<ChartTooltipContent formatter={(value) => formatCurrency(value as number)} />} cursor={{ fill: 'hsl(var(--secondary))' }}/>
-                <Bar dataKey="total" fill="hsl(var(--primary))" radius={[4, 4, 0, 0]} />
-              </BarChart>
-            </ResponsiveContainer>
+            <ChartContainer config={chartConfig} className="min-h-[200px] w-full">
+                <BarChart accessibilityLayer data={salesData}>
+                    <XAxis dataKey="name" stroke="#888888" fontSize={12} tickLine={false} axisLine={false} />
+                    <YAxis stroke="#888888" fontSize={12} tickLine={false} axisLine={false} tickFormatter={(value) => `$${value / 1000}k`} />
+                    <ChartTooltip 
+                        content={<ChartTooltipContent formatter={(value) => formatCurrency(value as number)} />} 
+                        cursor={{ fill: 'hsl(var(--secondary))' }}
+                    />
+                    <Bar dataKey="total" fill="var(--color-total)" radius={[4, 4, 0, 0]} />
+                </BarChart>
+            </ChartContainer>
           </CardContent>
         </Card>
         <Card>
