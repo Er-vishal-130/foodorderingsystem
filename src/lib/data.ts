@@ -44,10 +44,10 @@ export const menuData: MenuCategory[] = [
 ];
 
 export const ordersData: Order[] = [
-  { id: 'ORD-001', tableId: 3, items: [{ item: menuData[1].items[1], quantity: 1 }, { item: menuData[0].items[0], quantity: 1 }], total: 26.99, status: 'Being Prepared', timestamp: new Date(Date.now() - 5 * 60000) },
-  { id: 'ORD-002', tableId: 5, items: [{ item: menuData[1].items[0], quantity: 2 }], total: 31.98, status: 'Ready', timestamp: new Date(Date.now() - 2 * 60000) },
-  { id: 'ORD-003', tableId: 2, items: [{ item: menuData[3].items[1], quantity: 2 }, { item: menuData[2].items[2], quantity: 1 }], total: 18.00, status: 'Order Received', timestamp: new Date(Date.now() - 1 * 60000) },
-  { id: 'ORD-004', tableId: 8, items: [{ item: menuData[1].items[2], quantity: 1 }], total: 24.50, status: 'Served', timestamp: new Date(Date.now() - 15 * 60000) },
+  { id: 'ORD-001', tableId: 3, items: [{ item: menuData[1].items[1], quantity: 1 }, { item: menuData[0].items[0], quantity: 1 }], total: 26.99, status: 'Being Prepared', timestamp: new Date('2024-07-28T12:30:00Z') },
+  { id: 'ORD-002', tableId: 5, items: [{ item: menuData[1].items[0], quantity: 2 }], total: 31.98, status: 'Ready', timestamp: new Date('2024-07-28T12:33:00Z') },
+  { id: 'ORD-003', tableId: 2, items: [{ item: menuData[3].items[1], quantity: 2 }, { item: menuData[2].items[2], quantity: 1 }], total: 18.00, status: 'Order Received', timestamp: new Date('2024-07-28T12:34:00Z') },
+  { id: 'ORD-004', tableId: 8, items: [{ item: menuData[1].items[2], quantity: 1 }], total: 24.50, status: 'Served', timestamp: new Date('2024-07-28T12:20:00Z') },
 ];
 
 
