@@ -52,15 +52,6 @@ export const ordersData: Order[] = [
 
 
 export const analyticsData = {
-  sales: [
-    { name: 'Mon', total: Math.floor(Math.random() * 5000) + 1000 },
-    { name: 'Tue', total: Math.floor(Math.random() * 5000) + 1000 },
-    { name: 'Wed', total: Math.floor(Math.random() * 5000) + 1000 },
-    { name: 'Thu', total: Math.floor(Math.random() * 5000) + 1000 },
-    { name: 'Fri', total: Math.floor(Math.random() * 5000) + 1000 },
-    { name: 'Sat', total: Math.floor(Math.random() * 5000) + 1000 },
-    { name: 'Sun', total: Math.floor(Math.random() * 5000) + 1000 },
-  ],
   popularItems: [
     { name: 'Margherita Pizza', count: 120 },
     { name: 'Chicken Alfredo', count: 98 },

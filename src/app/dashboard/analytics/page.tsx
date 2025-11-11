@@ -6,8 +6,29 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { ChartTooltipContent } from '@/components/ui/chart';
 import { formatCurrency } from '@/lib/utils';
 import { Badge } from "@/components/ui/badge";
+import { useEffect, useState } from "react";
+
+type SalesData = {
+  name: string;
+  total: number;
+};
 
 export default function AnalyticsPage() {
+  const [salesData, setSalesData] = useState<SalesData[]>([]);
+
+  useEffect(() => {
+    // Generate random sales data only on the client-side to avoid hydration errors
+    const generateSalesData = () => {
+      const days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+      return days.map(day => ({
+        name: day,
+        total: Math.floor(Math.random() * 5000) + 1000
+      }));
+    };
+    setSalesData(generateSalesData());
+  }, []);
+
+
   return (
     <div className="p-4 sm:p-6 lg:p-8">
       <h1 className="font-headline text-3xl mb-6">Sales & Analytics</h1>
@@ -19,7 +40,7 @@ export default function AnalyticsPage() {
           </CardHeader>
           <CardContent className="pl-2">
             <ResponsiveContainer width="100%" height={350}>
-              <BarChart data={analyticsData.sales}>
+              <BarChart data={salesData}>
                 <XAxis dataKey="name" stroke="#888888" fontSize={12} tickLine={false} axisLine={false} />
                 <YAxis stroke="#888888" fontSize={12} tickLine={false} axisLine={false} tickFormatter={(value) => `$${value / 1000}k`} />
                 <Tooltip content={<ChartTooltipContent formatter={(value) => formatCurrency(value as number)} />} cursor={{ fill: 'hsl(var(--secondary))' }}/>
