@@ -7,7 +7,7 @@ import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
-import { formatCurrency, cn } from '@/lib/utils';
+import { formatCurrency } from '@/lib/utils';
 import { PlusCircle, Edit, Trash2 } from 'lucide-react';
 import Image from 'next/image';
 import { useState } from 'react';
@@ -24,49 +24,32 @@ import { Label } from '@/components/ui/label';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import type { MenuItem } from '@/lib/types';
-import { PlaceHolderImages } from '@/lib/placeholder-images';
-import { ScrollArea } from '@/components/ui/scroll-area';
 
 export default function MenuManagementPage() {
   const [menuData, setMenuData] = useState(initialMenuData);
   const [isDialogOpen, setIsDialogOpen] = useState(false);
   const [editingItem, setEditingItem] = useState<MenuItem | null>(null);
   const [itemToDelete, setItemToDelete] = useState<MenuItem | null>(null);
-  const [selectedImageId, setSelectedImageId] = useState<string | null>(null);
 
   const openDialog = (item: MenuItem | null = null) => {
     setEditingItem(item);
-    setSelectedImageId(item?.imageId || PlaceHolderImages[0].id);
     setIsDialogOpen(true);
   };
 
   const closeDialog = () => {
     setEditingItem(null);
-    setSelectedImageId(null);
     setIsDialogOpen(false);
   };
 
   const handleSaveItem = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    if (!selectedImageId) {
-      // In a real app, show a toast or error message
-      console.error("No image selected");
-      return;
-    }
     const formData = new FormData(event.currentTarget);
-    const selectedImage = PlaceHolderImages.find(p => p.id === selectedImageId);
     
-    if (!selectedImage) {
-      console.error("Invalid image selected");
-      return;
-    }
-
     const newItemData: Partial<MenuItem> = {
       name: formData.get('name') as string,
       description: formData.get('description') as string,
       price: parseFloat(formData.get('price') as string),
-      image: selectedImage,
-      imageId: selectedImage.id,
+      imageUrl: formData.get('imageUrl') as string,
     };
     
     const categoryName = formData.get('category') as string;
@@ -139,7 +122,7 @@ export default function MenuManagementPage() {
                   <TableRow key={item.id}>
                     <TableCell>
                       <Image
-                        src={item.image.imageUrl}
+                        src={item.imageUrl}
                         alt={item.name}
                         width={64}
                         height={48}
@@ -169,56 +152,37 @@ export default function MenuManagementPage() {
 
       {/* Dialog for Add/Edit Item */}
       <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
-        <DialogContent className="max-w-3xl">
+        <DialogContent>
           <DialogHeader>
             <DialogTitle>{editingItem ? 'Edit Item' : 'Add New Item'}</DialogTitle>
             <DialogDescription>
               Fill in the details for the menu item below.
             </DialogDescription>
           </DialogHeader>
-          <form onSubmit={handleSaveItem} className="grid md:grid-cols-2 gap-8">
-            <div className="space-y-4">
-              <div className="space-y-2">
-                <Label htmlFor="name">Item Name</Label>
-                <Input id="name" name="name" defaultValue={editingItem?.name} required />
-              </div>
-              <div className="space-y-2">
-                <Label htmlFor="description">Description</Label>
-                <Textarea id="description" name="description" defaultValue={editingItem?.description} required />
-              </div>
-              <div className="grid grid-cols-2 gap-4">
-                <div className="space-y-2">
-                  <Label htmlFor="price">Price</Label>
-                  <Input id="price" name="price" type="number" step="0.01" defaultValue={editingItem?.price} required />
-                </div>
-                <div className="space-y-2">
-                  <Label htmlFor="category">Category</Label>
-                  <Input id="category" name="category" defaultValue={editingItem ? menuData.find(c => c.items.some(i => i.id === editingItem.id))?.category : ''} required />
-                </div>
-              </div>
+          <form onSubmit={handleSaveItem} className="space-y-4">
+            <div className="space-y-2">
+              <Label htmlFor="name">Item Name</Label>
+              <Input id="name" name="name" defaultValue={editingItem?.name} required />
             </div>
             <div className="space-y-2">
-                <Label>Item Image</Label>
-                <ScrollArea className="h-72 border rounded-md">
-                  <div className="grid grid-cols-3 gap-2 p-2">
-                    {PlaceHolderImages.map(img => (
-                        <button
-                          type="button"
-                          key={img.id}
-                          className={cn(
-                            "relative aspect-video rounded-md overflow-hidden ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
-                            selectedImageId === img.id && "ring-2 ring-primary"
-                          )}
-                          onClick={() => setSelectedImageId(img.id)}
-                        >
-                          <Image src={img.imageUrl} alt={img.description} fill className="object-cover" />
-                           <div className={cn("absolute inset-0 bg-black/50 transition-opacity", selectedImageId === img.id ? "opacity-0" : "opacity-100 hover:opacity-50" )} />
-                        </button>
-                    ))}
-                  </div>
-                </ScrollArea>
+              <Label htmlFor="description">Description</Label>
+              <Textarea id="description" name="description" defaultValue={editingItem?.description} required />
             </div>
-            <DialogFooter className="md:col-span-2">
+            <div className="space-y-2">
+                <Label htmlFor="imageUrl">Image URL</Label>
+                <Input id="imageUrl" name="imageUrl" defaultValue={editingItem?.imageUrl} required placeholder="https://example.com/image.jpg"/>
+            </div>
+            <div className="grid grid-cols-2 gap-4">
+              <div className="space-y-2">
+                <Label htmlFor="price">Price</Label>
+                <Input id="price" name="price" type="number" step="0.01" defaultValue={editingItem?.price} required />
+              </div>
+              <div className="space-y-2">
+                <Label htmlFor="category">Category</Label>
+                <Input id="category" name="category" defaultValue={editingItem ? menuData.find(c => c.items.some(i => i.id === editingItem.id))?.category : ''} required />
+              </div>
+            </div>
+            <DialogFooter>
               <DialogClose asChild>
                 <Button type="button" variant="secondary" onClick={closeDialog}>Cancel</Button>
               </DialogClose>

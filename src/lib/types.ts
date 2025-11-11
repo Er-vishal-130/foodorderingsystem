@@ -1,12 +1,10 @@
-import type { ImagePlaceholder } from './placeholder-images';
 
 export type MenuItem = {
   id: string;
   name: string;
   description: string;
   price: number;
-  imageId: string;
-  image: ImagePlaceholder;
+  imageUrl: string;
   customizations?: {
     title: string;
     options: string[];

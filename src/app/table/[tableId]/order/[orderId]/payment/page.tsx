@@ -7,7 +7,6 @@ import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Label } from "@/components/ui/label";
 import { CreditCard, Landmark, Wallet, CircleDollarSign } from "lucide-react";
 import Image from "next/image";
-import { PlaceHolderImages } from "@/lib/placeholder-images";
 import { useParams, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { formatCurrency } from "@/lib/utils";
@@ -21,8 +20,8 @@ const paymentMethods = [
   { id: "cash", name: "Cash", icon: CircleDollarSign },
 ];
 
-const paymentImage = PlaceHolderImages.find(p => p.id === 'payment-hero');
-const upiQrImage = PlaceHolderImages.find(p => p.id === 'upi-qr-code');
+const paymentImage = "https://images.unsplash.com/photo-1556740714-a8395b3bf30f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxjb250YWN0bGVzcyUyMHBheW1lbnR8ZW58MHx8fHwxNzYyNjEyNDcwfDA&ixlib=rb-4.1.0&q=80&w=1080";
+const upiQrImage = "https://placehold.co/300x300/png?text=Scan+QR+Code";
 
 export default function PaymentPage() {
   const params = useParams();
@@ -89,7 +88,7 @@ export default function PaymentPage() {
                 <div className="p-4 border-dashed border-2 rounded-lg text-center">
                     <h4 className="font-semibold mb-2">Scan to Pay with UPI</h4>
                     <div className="relative aspect-square w-48 mx-auto">
-                        <Image src={upiQrImage.imageUrl} alt="UPI QR Code" layout="fill" className="object-contain" />
+                        <Image src={upiQrImage} alt="UPI QR Code" layout="fill" className="object-contain" />
                     </div>
                      <p className="text-xs text-muted-foreground mt-2">Scan this code with any UPI app like Google Pay, PhonePe, or Paytm.</p>
                 </div>
@@ -101,7 +100,7 @@ export default function PaymentPage() {
         </div>
         <div className="relative min-h-[300px] hidden md:block">
             {paymentImage && 
-                <Image src={paymentImage.imageUrl} alt={paymentImage.description} layout="fill" className="object-cover" />
+                <Image src={paymentImage} alt="Contactless Payment" layout="fill" className="object-cover" />
             }
         </div>
       </Card>

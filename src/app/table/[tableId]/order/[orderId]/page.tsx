@@ -58,7 +58,7 @@ export default function OrderPage() {
                 <div key={item.id} className="flex items-center justify-between">
                   <div className="flex items-center gap-4">
                     <Image
-                      src={item.image.imageUrl}
+                      src={item.imageUrl}
                       alt={item.name}
                       width={60}
                       height={40}

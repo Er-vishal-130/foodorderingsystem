@@ -16,11 +16,10 @@ export function MenuItemCard({ item }: { item: MenuItem }) {
       <CardHeader className="p-0">
         <div className="aspect-[3/2] relative w-full">
           <Image
-            src={item.image.imageUrl}
+            src={item.imageUrl}
             alt={item.name}
             fill
             className="object-cover"
-            data-ai-hint={item.image.imageHint}
           />
         </div>
       </CardHeader>

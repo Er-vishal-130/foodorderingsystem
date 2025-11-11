@@ -55,7 +55,7 @@ export function CartSheet({ children }: { children: React.ReactNode }) {
                   <div key={item.id} className="flex items-start justify-between py-4">
                     <div className="flex items-start gap-4">
                       <Image
-                        src={item.image.imageUrl}
+                        src={item.imageUrl}
                         alt={item.name}
                         width={80}
                         height={60}
