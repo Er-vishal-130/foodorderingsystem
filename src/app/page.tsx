@@ -9,6 +9,7 @@ import { useState } from 'react';
 import Image from 'next/image';
 import { menuData } from '@/lib/data';
 import { MenuItemCard } from '@/components/app/MenuItemCard';
+import Link from 'next/link';
 
 export default function Home() {
   const [tableNumber, setTableNumber] = useState('');
@@ -90,6 +91,9 @@ export default function Home() {
 
       <footer className="py-6 text-center text-sm text-muted-foreground border-t">
         <p>Powered by Scan N Order</p>
+        <Link href="/dashboard" className="text-primary hover:underline mt-2 inline-block">
+          Manager Dashboard
+        </Link>
       </footer>
     </div>
   );
