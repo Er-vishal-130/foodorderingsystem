@@ -31,13 +31,16 @@ export default function PaymentPage() {
   const { tableId, orderId } = params;
   const [total, setTotal] = useState<number | null>(null);
   const [selectedPayment, setSelectedPayment] = useState("card");
+  const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
+    // This effect runs only on the client
     const storedOrder = localStorage.getItem(`order-${orderId}`);
     if (storedOrder) {
       const order = JSON.parse(storedOrder);
       setTotal(order.total);
     }
+    setIsLoading(false); // Set loading to false after checking localStorage
   }, [orderId]);
 
   const handlePayment = () => {
@@ -48,8 +51,12 @@ export default function PaymentPage() {
     router.push(`/table/${tableId}/order/${orderId}/confirmation`);
   }
 
+  if (isLoading) {
+    return <div className="flex items-center justify-center min-h-[60vh]">Loading payment details...</div>;
+  }
+  
   if (total === null) {
-    return <div>Loading...</div>;
+    return <div className="flex items-center justify-center min-h-[60vh]">Could not load order total.</div>;
   }
 
   return (
