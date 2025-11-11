@@ -1,11 +1,13 @@
 "use client";
 
-import { ordersData } from '@/lib/data';
+import { ordersData as staticOrdersData } from '@/lib/data';
 import { Badge } from '@/components/ui/badge';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { formatCurrency } from '@/lib/utils';
 import { TimeAgo } from '@/components/app/TimeAgo';
+import { useEffect, useState } from 'react';
+import type { Order } from '@/lib/types';
 
 const statusColors: { [key: string]: 'default' | 'secondary' | 'destructive' | 'outline' } = {
   'Order Received': 'default',
@@ -15,6 +17,13 @@ const statusColors: { [key: string]: 'default' | 'secondary' | 'destructive' | '
 };
 
 export default function OrdersPage() {
+  const [ordersData, setOrdersData] = useState<Order[]>([]);
+
+  useEffect(() => {
+    // Load data on the client-side to prevent hydration mismatches
+    setOrdersData(staticOrdersData);
+  }, []);
+
   return (
     <div className="p-4 sm:p-6 lg:p-8">
       <h1 className="font-headline text-3xl mb-6">Active Orders</h1>

@@ -12,11 +12,12 @@ export function TimeAgo({ timestamp }: TimeAgoProps) {
 
   useEffect(() => {
     // This code will only run on the client, after the initial render.
-    setTimeAgo(formatDistanceToNow(timestamp, { addSuffix: true }));
+    setTimeAgo(formatDistanceToNow(new Date(timestamp), { addSuffix: true }));
   }, [timestamp]);
 
+  // Render nothing on the server and initial client render.
+  // The value will be populated in the useEffect hook.
   if (!timeAgo) {
-    // Render nothing on the server and initial client render to prevent mismatch.
     return null; 
   }
 
