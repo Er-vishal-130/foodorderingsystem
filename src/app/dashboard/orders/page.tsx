@@ -1,9 +1,11 @@
+"use client";
+
 import { ordersData } from '@/lib/data';
 import { Badge } from '@/components/ui/badge';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { formatCurrency } from '@/lib/utils';
-import { formatDistanceToNow } from 'date-fns';
+import { TimeAgo } from '@/components/app/TimeAgo';
 
 const statusColors: { [key: string]: 'default' | 'secondary' | 'destructive' | 'outline' } = {
   'Order Received': 'default',
@@ -40,7 +42,7 @@ export default function OrdersPage() {
                   <TableCell>
                     <Badge variant={statusColors[order.status] || 'default'}>{order.status}</Badge>
                   </TableCell>
-                  <TableCell>{formatDistanceToNow(order.timestamp, { addSuffix: true })}</TableCell>
+                  <TableCell><TimeAgo timestamp={order.timestamp} /></TableCell>
                 </TableRow>
               ))}
             </TableBody>
