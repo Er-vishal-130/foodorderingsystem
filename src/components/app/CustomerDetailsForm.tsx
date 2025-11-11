@@ -4,80 +4,51 @@ import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { doc, setDoc } from "firebase/firestore";
-import { useFirebase } from "@/firebase";
 import { useToast } from "@/hooks/use-toast";
+import { doc, setDoc } from "firebase/firestore";
+import { useFirestore } from "@/firebase";
 
 interface CustomerDetailsFormProps {
-  userId: string;
-  onSave: () => void;
+  onSave: (details: { name: string, phone: string }) => void;
 }
 
-export function CustomerDetailsForm({ userId, onSave }: CustomerDetailsFormProps) {
-  const [firstName, setFirstName] = useState('');
-  const [lastName, setLastName] = useState('');
-  const [phoneNumber, setPhoneNumber] = useState('');
-  const [address, setAddress] = useState('');
+export function CustomerDetailsForm({ onSave }: CustomerDetailsFormProps) {
+  const [name, setName] = useState('');
+  const [phone, setPhone] = useState('');
   const [loading, setLoading] = useState(false);
-  const { firestore } = useFirebase();
   const { toast } = useToast();
 
-  const handleSaveDetails = async (e: React.FormEvent) => {
+  const handleSaveDetails = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!firestore) return;
     setLoading(true);
 
-    try {
-      const customerData = {
-        id: userId,
-        firstName,
-        lastName,
-        phoneNumber,
-        address,
-        registrationDate: new Date().toISOString(),
-      };
-      
-      const userDocRef = doc(firestore, "customers", userId);
-      await setDoc(userDocRef, customerData, { merge: true });
-
-      toast({
-        title: "Details Saved",
-        description: "Your information has been updated.",
-      });
-      onSave();
-    } catch (error: any) {
-      toast({
-        variant: "destructive",
-        title: "Save Failed",
-        description: "Could not save your details. Please try again.",
-      });
-    } finally {
-      setLoading(false);
+    // Simple validation
+    if (!name.trim() || !phone.trim()) {
+        toast({
+            variant: "destructive",
+            title: "Missing Information",
+            description: "Please enter your name and phone number.",
+        });
+        setLoading(false);
+        return;
     }
+    
+    onSave({ name, phone });
+    setLoading(false);
   };
 
   return (
     <form onSubmit={handleSaveDetails} className="space-y-4">
-      <div className="grid grid-cols-2 gap-4">
-        <div className="space-y-2">
-          <Label htmlFor="firstName">First Name</Label>
-          <Input id="firstName" value={firstName} onChange={(e) => setFirstName(e.target.value)} required />
-        </div>
-        <div className="space-y-2">
-          <Label htmlFor="lastName">Last Name</Label>
-          <Input id="lastName" value={lastName} onChange={(e) => setLastName(e.target.value)} required />
-        </div>
+      <div className="space-y-2">
+        <Label htmlFor="name">Full Name</Label>
+        <Input id="name" value={name} onChange={(e) => setName(e.target.value)} required placeholder="Jane Doe" />
       </div>
       <div className="space-y-2">
-        <Label htmlFor="phoneNumber">Phone Number</Label>
-        <Input id="phoneNumber" type="tel" value={phoneNumber} onChange={(e) => setPhoneNumber(e.target.value)} />
-      </div>
-       <div className="space-y-2">
-        <Label htmlFor="address">Address (Optional)</Label>
-        <Input id="address" value={address} onChange={(e) => setAddress(e.target.value)} />
+        <Label htmlFor="phone">Phone Number</Label>
+        <Input id="phone" type="tel" value={phone} onChange={(e) => setPhone(e.target.value)} required placeholder="(555) 123-4567" />
       </div>
       <Button type="submit" className="w-full" disabled={loading}>
-        {loading ? 'Saving...' : 'Save & Continue'}
+        {loading ? 'Saving...' : 'Confirm Order'}
       </Button>
     </form>
   );

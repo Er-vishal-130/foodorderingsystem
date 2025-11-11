@@ -17,20 +17,25 @@ import Image from "next/image";
 import { MinusCircle, PlusCircle, ShoppingCart, Trash2, X } from "lucide-react";
 import { useRouter, useParams } from "next/navigation";
 import { ScrollArea } from "../ui/scroll-area";
+import { useState } from "react";
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from "../ui/dialog";
+import { CustomerDetailsForm } from "./CustomerDetailsForm";
 
 export function CartSheet({ children }: { children: React.ReactNode }) {
   const { cartItems, updateQuantity, removeFromCart, cartTotal, clearCart } = useCart();
   const router = useRouter();
   const params = useParams();
   const tableId = params.tableId as string;
+  const [isInfoDialogOpen, setIsInfoDialogOpen] = useState(false);
 
-  const handlePlaceOrder = () => {
+  const handlePlaceOrder = (customerDetails: { name: string; phone: string }) => {
     if (cartItems.length === 0) return;
     const orderId = `ORD-${Date.now()}`;
     // In a real app, you'd save the order to a database here.
     // We'll use localStorage to persist the order for the demo.
-    localStorage.setItem(`order-${orderId}`, JSON.stringify({ items: cartItems, total: cartTotal, tableId }));
+    localStorage.setItem(`order-${orderId}`, JSON.stringify({ items: cartItems, total: cartTotal, tableId, customerDetails }));
     clearCart();
+    setIsInfoDialogOpen(false);
     router.push(`/table/${tableId}/order/${orderId}`);
   };
 
@@ -78,17 +83,26 @@ export function CartSheet({ children }: { children: React.ReactNode }) {
             </ScrollArea>
             <Separator />
             <SheetFooter className="mt-4">
-              <div className="w-full space-y-4">
-                <div className="flex justify-between font-bold text-lg">
-                  <span>Total</span>
-                  <span>{formatCurrency(cartTotal)}</span>
+                <div className="w-full space-y-4">
+                    <div className="flex justify-between font-bold text-lg">
+                    <span>Total</span>
+                    <span>{formatCurrency(cartTotal)}</span>
+                    </div>
+                    <Dialog open={isInfoDialogOpen} onOpenChange={setIsInfoDialogOpen}>
+                        <DialogTrigger asChild>
+                            <Button size="lg" className="w-full text-lg">
+                                Place Order
+                            </Button>
+                        </DialogTrigger>
+                        <DialogContent>
+                            <DialogHeader>
+                                <DialogTitle>Customer Information</DialogTitle>
+                                <DialogDescription>Please provide your details to finalize the order.</DialogDescription>
+                            </DialogHeader>
+                            <CustomerDetailsForm onSave={handlePlaceOrder} />
+                        </DialogContent>
+                    </Dialog>
                 </div>
-                <SheetClose asChild>
-                  <Button size="lg" className="w-full text-lg" onClick={handlePlaceOrder}>
-                    Place Order
-                  </Button>
-                </SheetClose>
-              </div>
             </SheetFooter>
           </>
         ) : (
