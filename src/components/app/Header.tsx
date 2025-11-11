@@ -4,8 +4,9 @@ import { useCart } from "@/lib/cart";
 import { ChefHat, ShoppingCart } from "lucide-react";
 import Link from "next/link";
 import { CartSheet } from "./CartSheet";
+import { User } from "firebase/auth";
 
-export function Header({ tableId }: { tableId: string }) {
+export function Header({ tableId }: { tableId: string, user?: User | null }) {
   const { cartItems } = useCart();
   const itemCount = cartItems.reduce((sum, item) => sum + item.quantity, 0);
 

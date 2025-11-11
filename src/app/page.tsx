@@ -3,11 +3,9 @@
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
-import { useAuth } from '@/hooks/use-auth';
-import { LogOut, UtensilsCrossed } from 'lucide-react';
+import { UtensilsCrossed } from 'lucide-react';
 import { useRouter } from 'next/navigation';
-import { useEffect, useState } from 'react';
-import { Skeleton } from '@/components/ui/skeleton';
+import { useState } from 'react';
 import Image from 'next/image';
 import { menuData } from '@/lib/data';
 import { MenuItemCard } from '@/components/app/MenuItemCard';
@@ -15,13 +13,6 @@ import { MenuItemCard } from '@/components/app/MenuItemCard';
 export default function Home() {
   const [tableNumber, setTableNumber] = useState('');
   const router = useRouter();
-  const { user, loading, signOut } = useAuth();
-
-  useEffect(() => {
-    if (!loading && !user) {
-      router.replace('/login');
-    }
-  }, [user, loading, router]);
 
   const handleGoToTable = (e: React.FormEvent) => {
     e.preventDefault();
@@ -29,30 +20,6 @@ export default function Home() {
       router.push(`/table/${tableNumber}/menu`);
     }
   };
-
-  const handleSignOut = async () => {
-    await signOut();
-    router.push('/login');
-  };
-
-  if (loading || !user) {
-    return (
-      <div className="flex min-h-screen flex-col items-center justify-center p-8 bg-background">
-        <div className="w-full max-w-4xl space-y-8">
-          <Skeleton className="h-48 w-full" />
-          <div className="space-y-4">
-            <Skeleton className="h-8 w-1/2" />
-            <Skeleton className="h-4 w-3/4" />
-          </div>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <Skeleton className="h-64 w-full" />
-            <Skeleton className="h-64 w-full" />
-            <Skeleton className="h-64 w-full" />
-          </div>
-        </div>
-      </div>
-    );
-  }
 
   const featuredItems = [menuData[1].items[1], menuData[0].items[0], menuData[2].items[2]];
 
@@ -63,14 +30,6 @@ export default function Home() {
           <UtensilsCrossed className="w-6 h-6 text-primary" />
           <h1 className="font-headline text-2xl font-bold">Scan N Order</h1>
         </div>
-        <div className="flex items-center gap-4">
-          <span className="text-sm text-muted-foreground hidden sm:inline">
-            Welcome, {user.displayName || user.email}
-          </span>
-          <Button variant="ghost" size="sm" onClick={handleSignOut}>
-            <LogOut className="mr-2 h-4 w-4" /> Sign Out
-          </Button>
-        </div>
       </header>
 
       <main className="p-4 sm:p-8">
@@ -80,7 +39,7 @@ export default function Home() {
             <Image
               src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxyZXN0YXVyYW50fGVufDB8fHx8MTc2MzA3NzQzMHww&ixlib=rb-4.1.0&q=80&w=1080"
               alt="Restaurant Interior"
-              layout="fill"
+              fill
               className="object-cover"
             />
           </div>
