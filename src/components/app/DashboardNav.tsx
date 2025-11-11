@@ -15,10 +15,17 @@ import { usePathname } from "next/navigation";
 import { Home, ChefHat, ScrollText, BarChart3, LayoutGrid } from "lucide-react";
 import Link from "next/link";
 import { ordersData } from "@/lib/data";
+import { useEffect, useState } from "react";
 
 export function DashboardNav() {
   const pathname = usePathname();
-  const newOrdersCount = ordersData.filter(o => o.status === 'Order Received').length;
+  const [newOrdersCount, setNewOrdersCount] = useState(0);
+
+  useEffect(() => {
+    // Calculate count on the client to avoid hydration mismatch
+    const count = ordersData.filter(o => o.status === 'Order Received').length;
+    setNewOrdersCount(count);
+  }, []);
 
   const menuItems = [
     { href: "/dashboard/orders", label: "Orders", icon: LayoutGrid, badge: newOrdersCount > 0 ? newOrdersCount.toString() : undefined },
