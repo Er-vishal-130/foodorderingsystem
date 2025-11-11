@@ -1,3 +1,4 @@
+
 "use client";
 
 import { Button } from "@/components/ui/button";
@@ -11,6 +12,7 @@ import { useParams, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { formatCurrency } from "@/lib/utils";
 import { useToast } from "@/hooks/use-toast";
+import { cn } from "@/lib/utils";
 
 const paymentMethods = [
   { id: "upi", name: "UPI", icon: Landmark },
@@ -20,6 +22,7 @@ const paymentMethods = [
 ];
 
 const paymentImage = PlaceHolderImages.find(p => p.id === 'payment-hero');
+const upiQrImage = PlaceHolderImages.find(p => p.id === 'upi-qr-code');
 
 export default function PaymentPage() {
   const params = useParams();
@@ -27,6 +30,7 @@ export default function PaymentPage() {
   const { toast } = useToast();
   const { tableId, orderId } = params;
   const [total, setTotal] = useState<number | null>(null);
+  const [selectedPayment, setSelectedPayment] = useState("card");
 
   useEffect(() => {
     const storedOrder = localStorage.getItem(`order-${orderId}`);
@@ -61,7 +65,7 @@ export default function PaymentPage() {
                 <span className="text-muted-foreground text-lg">Amount to Pay</span>
                 <span className="font-bold text-4xl text-primary">{formatCurrency(total)}</span>
             </div>
-            <RadioGroup defaultValue="card" className="space-y-4">
+            <RadioGroup defaultValue="card" className="space-y-4" onValueChange={setSelectedPayment}>
               {paymentMethods.map((method) => (
                 <Label key={method.id} htmlFor={method.id} className="flex items-center gap-4 rounded-md border p-4 hover:bg-secondary/50 transition-colors cursor-pointer has-[[data-state=checked]]:border-primary has-[[data-state=checked]]:bg-primary/10">
                   <method.icon className="h-6 w-6 text-primary" />
@@ -70,6 +74,21 @@ export default function PaymentPage() {
                 </Label>
               ))}
             </RadioGroup>
+            
+            <div className={cn("mt-6 transition-all duration-300 ease-in-out", 
+                selectedPayment === 'upi' ? "max-h-[500px] opacity-100" : "max-h-0 opacity-0 overflow-hidden"
+            )}>
+              {upiQrImage && (
+                <div className="p-4 border-dashed border-2 rounded-lg text-center">
+                    <h4 className="font-semibold mb-2">Scan to Pay with UPI</h4>
+                    <div className="relative aspect-square w-48 mx-auto">
+                        <Image src={upiQrImage.imageUrl} alt="UPI QR Code" layout="fill" className="object-contain" />
+                    </div>
+                     <p className="text-xs text-muted-foreground mt-2">Scan this code with any UPI app like Google Pay, PhonePe, or Paytm.</p>
+                </div>
+              )}
+            </div>
+
           </CardContent>
           <Button size="lg" className="w-full mt-8 text-lg" onClick={handlePayment}>Pay Now</Button>
         </div>
