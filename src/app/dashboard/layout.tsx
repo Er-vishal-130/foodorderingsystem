@@ -1,5 +1,7 @@
-import { SidebarProvider } from "@/components/ui/sidebar";
+import { SidebarProvider, Sidebar, SidebarTrigger, SidebarInset } from "@/components/ui/sidebar";
 import { DashboardNav } from "@/components/app/DashboardNav";
+import { Button } from "@/components/ui/button";
+import { PanelLeft } from "lucide-react";
 
 export default function DashboardLayout({
   children,
@@ -8,9 +10,13 @@ export default function DashboardLayout({
 }) {
   return (
     <SidebarProvider>
-      <div className="bg-sidebar">
+      <div className="relative min-h-screen">
         <DashboardNav />
-        <main className="min-h-screen bg-background">{children}</main>
+        <main className="ml-0 transition-all duration-300 ease-in-out md:ml-[3rem] group-data-[state=expanded]:md:ml-[16rem]">
+          <div className="p-4 sm:p-6 lg:p-8">
+            {children}
+          </div>
+        </main>
       </div>
     </SidebarProvider>
   );
